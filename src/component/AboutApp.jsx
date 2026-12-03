@@ -1,20 +1,19 @@
 import Image from "next/image";
 import { FaApple } from "react-icons/fa";
+import { getHomeContent } from "@/lib/homeTranslations";
 
-export default function AboutApp() {
+export default function AboutApp({ locale = "us" }) {
+  const copy = getHomeContent(locale).about;
+
   return (
     <section id="app" className="bg-white py-12 md:py-16">
       <div className="mycontainer">
         <div className="mx-auto max-w-[720px] text-center">
           <h2 className="text-[28px] font-bold text-[#0D0D0D] sm:text-[32px]">
-            What Is a Plant Identifier?
+            {copy.title}
           </h2>
           <p className="mt-2 text-base text-[#0D0D0D] sm:text-[20px]">
-            A plant identifier is a photo-based tool that uses image recognition
-            to suggest a plant&apos;s name and helpful details. Leafio combines
-            AI plant identification with plant health insights and practical
-            care guidance, so beginners and experienced growers can understand
-            their plants and help them thrive.
+            {copy.description}
           </p>
         </div>
 
@@ -23,7 +22,7 @@ export default function AboutApp() {
           <div className="lg:h-full">
             <Image
               src="/home-images/about-app-1.png"
-              alt="Plant near a window"
+              alt={copy.leftImageAlt}
               width={480}
               height={560}
               sizes="(max-width: 768px) 50vw, 33vw"
@@ -35,7 +34,7 @@ export default function AboutApp() {
           <div className="order-first col-span-2 flex flex-col items-center justify-between gap-4 md:order-none md:col-span-1">
             <div className="flex flex-col items-center gap-4">
               <h3 className="text-center text-[20px] font-bold text-[#0D0D0D] xl:text-[32px]">
-                AI Plant Identification in Your Pocket
+                {copy.centerTitle}
               </h3>
 
               <a
@@ -45,17 +44,16 @@ export default function AboutApp() {
                 className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#88BB00] to-[#4E6B01] px-6 py-2.5 text-base font-semibold text-white"
               >
                 <FaApple aria-hidden="true" className="text-xl" />
-                Get Leafio for iPhone
+                {copy.appAction}
               </a>
               <p className="max-w-xs text-center text-sm leading-6 text-black/65">
-                Educational app for iPhone and iPad running iOS 15.0 or later.
-                Free to download; optional in-app purchases are available.
+                {copy.appDescription}
               </p>
             </div>
 
            <Image
               src="/home-images/about-app-2.png"
-              alt="Bonsai plant on a table"
+              alt={copy.centerImageAlt}
               width={600}
               height={364}
               sizes="(max-width: 768px) 100vw, 33vw"
@@ -67,7 +65,7 @@ export default function AboutApp() {
           <div className="lg:h-full">
             <Image
               src="/home-images/about-app-3.png"
-              alt="Plant in a white pot"
+              alt={copy.rightImageAlt}
               width={480}
               height={560}
               sizes="(max-width: 768px) 50vw, 33vw"

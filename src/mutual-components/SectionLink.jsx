@@ -1,12 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
+import useHydratedPathname from "./useHydratedPathname";
 import { PENDING_SECTION_KEY, scrollToSection } from "./sectionNavigation";
 
 export default function SectionLink({ sectionId, onClick, ...props }) {
-  const pathname = usePathname();
+  const pathname = useHydratedPathname();
   const router = useRouter();
+  const homePath = /^\/(us|uk|de|fr|ru|cn|br|jp|mx|vn|it|sa)$/.test(pathname)
+    ? pathname
+    : "/";
 
   function handleClick(event) {
     if (onClick) {
@@ -26,14 +30,14 @@ export default function SectionLink({ sectionId, onClick, ...props }) {
 
     event.preventDefault();
 
-    if (pathname === "/") {
+    if (pathname === homePath) {
       scrollToSection(sectionId);
       return;
     }
 
     window.sessionStorage.setItem(PENDING_SECTION_KEY, sectionId);
-    router.push("/");
+    router.push(homePath);
   }
 
-  return <Link href="/" {...props} onClick={handleClick} />;
+  return <Link href={homePath} {...props} onClick={handleClick} />;
 }

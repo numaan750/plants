@@ -4,6 +4,16 @@ html {
   scroll-padding-top: 7rem;
 }
 
+html[dir="rtl"] [class~="text-left"],
+html[dir="rtl"] [class~="sm:text-left"] {
+  text-align: right;
+}
+
+html[dir="rtl"] #faq [class~="border-l-4"] {
+  border-left-width: 0;
+  border-right-width: 4px;
+}
+
 body {
   background-color: white;
   color: #0d0d0d;

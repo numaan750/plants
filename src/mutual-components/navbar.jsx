@@ -2,27 +2,32 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { FaBars, FaTimes, FaApple } from "react-icons/fa";
 import SectionLink from "./SectionLink";
 import { PENDING_SECTION_KEY, scrollToSection } from "./sectionNavigation";
-
-const navLinks = [
-  { name: "Home", sectionId: "home" },
-  { name: "Apps", sectionId: "app" },
-  { name: "About", sectionId: "about" },
-  { name: "Discover", sectionId: "discover" },
-  { name: "Blog", href: "/blog" },
-  { name: "Contact", sectionId: "contact" },
-];
+import { getHomeContent, getHomeLocaleFromPath } from "@/lib/homeTranslations";
+import useHydratedPathname from "./useHydratedPathname";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [navVisible, setNavVisible] = useState(true);
   const [scrolled, setScrolled] = useState(false);
-  const pathname = usePathname();
-  const isHomeAtTop = pathname === "/" && !scrolled;
+  const pathname = useHydratedPathname();
+  const locale = getHomeLocaleFromPath(pathname);
+  const copy = getHomeContent(locale);
+  const isHomeAtTop =
+    (pathname === "/" ||
+      /^\/(us|uk|de|fr|ru|cn|br|jp|mx|vn|it|sa)$/.test(pathname)) &&
+    !scrolled;
+  const navLinks = [
+    { name: copy.nav.home, sectionId: "home" },
+    { name: copy.nav.apps, sectionId: "app" },
+    { name: copy.nav.about, sectionId: "about" },
+    { name: copy.nav.discover, sectionId: "discover" },
+    { name: copy.nav.blog, href: "/blog" },
+    { name: copy.nav.contact, sectionId: "contact" },
+  ];
   const navItemColorClass =
     isHomeAtTop ? "text-white" : "text-[#4E6B01]";
   const mobileMenuColorClass = isHomeAtTop
@@ -98,7 +103,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setOpen(!open)}
-            aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+            aria-label={open ? copy.nav.closeMenu : copy.nav.openMenu}
             aria-expanded={open}
             aria-controls="mobile-navigation"
             className={`text-2xl ${navItemColorClass} xl:hidden`}
@@ -109,10 +114,15 @@ export default function Navbar() {
           <SectionLink
             sectionId="home"
             onClick={closeMenu}
-            aria-label="Leafio homepage"
+            aria-label={copy.homepageLabel}
             className="flex items-center gap-4 text-xl font-bold text-white min-[480px]:absolute min-[480px]:left-1/2 min-[480px]:-translate-x-1/2 xl:static xl:translate-x-0"
           >
-            <Image src="/Leafio.png" alt="Leafio logo" width={40} height={40} />
+            <Image
+              src="/Leafio.png"
+              alt={copy.logoAlt}
+              width={40}
+              height={40}
+            />
             <span
               className={`hidden min-[400px]:inline ${navItemColorClass}`}
             >
@@ -150,11 +160,11 @@ export default function Navbar() {
             href="https://apps.apple.com/pk/app/plant-identifier-leafio/id6754072311"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Download Leafio from the App Store"
+            aria-label={copy.nav.appStoreLabel}
             className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#88BB00] to-[#4E6B01] px-3 py-2 text-sm font-semibold text-white min-[400px]:px-5 sm:text-base"
           >
             <FaApple aria-hidden="true" className="text-lg sm:text-xl" />
-            <span>Download App</span>
+            <span>{copy.nav.download}</span>
           </a>
         </div>
 

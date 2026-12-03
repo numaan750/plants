@@ -9,20 +9,18 @@ import {
   MdRefresh,
   MdCheckCircle,
 } from "react-icons/md";
+import { getHomeContent } from "@/lib/homeTranslations";
 
 const contactInfo = [
   {
-    title: "Email",
     value: "hello@devsrank.com",
     Icon: MdEmail,
   },
   {
-    title: "Contact",
     value: "+92 (300) 1234 968",
     Icon: MdCall,
   },
   {
-    title: "Address",
     value: "Faisalabad, Pakistan",
     Icon: MdLocationOn,
   },
@@ -31,21 +29,52 @@ const contactInfo = [
 const inputClass =
   "w-full rounded-lg bg-[#F8FAF5] px-4 py-4 text-sm text-black placeholder:text-black/70 outline-none focus:ring-2 focus:ring-[#88BB00]";
 
-async function requestCaptcha() {
-  const response = await fetch("/api/contact", {
-    cache: "no-store",
-    credentials: "same-origin",
-  });
-  const data = await response.json();
+function localizeContactApiError(message, errors) {
+  const messages = {
+    "Contact form email is not configured on the server.": errors.notConfigured,
+    "Please submit the form again.": errors.submitAgain,
+    "Please check the form fields and try again.": errors.checkFields,
+    "Security check expired. Please try again.": errors.captchaExpired,
+    "Security check is incorrect or expired. Please try again.":
+      errors.captchaIncorrect,
+    "Your message could not be sent right now. Please try again later.":
+      errors.sendFailed,
+  };
+
+  return messages[message] ?? errors.requestFailed;
+}
+
+async function requestCaptcha(errors) {
+  let response;
+  try {
+    response = await fetch("/api/contact", {
+      cache: "no-store",
+      credentials: "same-origin",
+    });
+  } catch {
+    throw new Error(errors.requestFailed);
+  }
+
+  let data;
+  try {
+    data = await response.json();
+  } catch {
+    throw new Error(errors.requestFailed);
+  }
 
   if (!response.ok) {
-    throw new Error(data.error || "Could not load the security check.");
+    throw new Error(
+      data.error
+        ? localizeContactApiError(data.error, errors)
+        : errors.captchaLoad,
+    );
   }
 
   return data.captchaImage;
 }
 
-export default function Contact() {
+export default function Contact({ locale = "us" }) {
+  const copy = getHomeContent(locale).contact;
   const [captchaImage, setCaptchaImage] = useState("");
   const [captchaAnswer, setCaptchaAnswer] = useState("");
   const [areAllFieldsComplete, setAreAllFieldsComplete] = useState(false);
@@ -61,24 +90,24 @@ export default function Contact() {
     setCaptchaError("");
 
     try {
-      setCaptchaImage(await requestCaptcha());
+      setCaptchaImage(await requestCaptcha(copy.errors));
       setCaptchaAnswer("");
     } catch (error) {
       setCaptchaImage("");
       setCaptchaError(
         error instanceof Error
           ? error.message
-          : "Could not load the security check.",
+          : copy.errors.captchaLoad,
       );
     } finally {
       setIsLoadingCaptcha(false);
     }
-  }, []);
+  }, [copy.errors]);
 
   useEffect(() => {
     let isMounted = true;
 
-    requestCaptcha()
+    requestCaptcha(copy.errors)
       .then((captchaCode) => {
         if (isMounted) {
           setCaptchaImage(captchaCode);
@@ -91,7 +120,7 @@ export default function Contact() {
           setCaptchaError(
             error instanceof Error
               ? error.message
-              : "Could not load the security check.",
+              : copy.errors.captchaLoad,
           );
         }
       })
@@ -104,7 +133,7 @@ export default function Contact() {
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [copy.errors]);
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -128,7 +157,11 @@ export default function Contact() {
         if (response.status === 400) {
           await loadCaptcha();
         }
-        throw new Error(data.error || "Your message could not be sent.");
+        throw new Error(
+          data.error
+            ? localizeContactApiError(data.error, copy.errors)
+            : copy.errors.sendTryAgain,
+        );
       }
 
       form.reset();
@@ -136,16 +169,17 @@ export default function Contact() {
       setAreAllFieldsComplete(false);
       setFormMessageIsError(false);
       setFormMessage(
-        `Thanks, ${submission.firstName}! Your message has been sent to the Leafio team.`,
+        copy.sentMessage(submission.firstName),
       );
       setIsSubmitted(true);
       await loadCaptcha();
     } catch (error) {
       setFormMessageIsError(true);
       setFormMessage(
-        error instanceof Error
+        error instanceof Error &&
+        Object.values(copy.errors).includes(error.message)
           ? error.message
-          : "Your message could not be sent. Please try again.",
+          : copy.errors.sendTryAgain,
       );
     } finally {
       setIsSubmitting(false);
@@ -178,11 +212,10 @@ export default function Contact() {
 
         <div className="mycontainer relative flex min-h-[220px] flex-col items-center justify-center pb-10 pt-2 text-center sm:min-h-[240px] lg:min-h-[280px] lg:pb-14">
           <h2 className="text-[28px] font-bold text-white sm:text-[32px]">
-            Contact Us
+            {copy.title}
           </h2>
           <p className="mt-2 max-w-[650px] text-base text-white sm:text-[20px]">
-            We are committed to processing the information in order to contact
-            you and talk about your project.
+              {copy.description}
           </p>
         </div>
       </div>
@@ -190,15 +223,17 @@ export default function Contact() {
       <div className="mycontainer">
         {/* Info cards */}
         <div className="mx-auto mt-8 grid max-w-full gap-10 sm:gap-10 xl:gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {contactInfo.map(({ title, value, Icon }) => (
+          {contactInfo.map(({ value, Icon }, index) => (
             <div
-              key={title}
+              key={copy.infoTitles[index]}
               className="relative rounded-xl bg-white px-5 pb-4 pt-8 shadow-md sm:pl-14 sm:last:col-span-2 sm:last:mx-auto sm:last:w-[calc(50%-1.25rem)] xl:last:col-span-1 xl:last:mx-0 xl:last:w-full"
             >
               <span className="absolute -top-5 left-4 flex h-12 w-12 items-center justify-center rounded-full bg-[#DDEEC3] text-2xl text-[#4E6B01]">
                 <Icon aria-hidden="true" />
               </span>
-              <h3 className="text-[20px] font-bold text-black">{title}</h3>
+              <h3 className="text-[20px] font-bold text-black">
+                {copy.infoTitles[index]}
+              </h3>
               <p className="mt-1 break-words text-[18px] text-black/80">
                 {value}
               </p>
@@ -211,10 +246,10 @@ export default function Contact() {
           <div className="grid gap-5 lg:grid-cols-2">
             {/* Left: map */}
             <div className="flex flex-col">
-              <h3 className="text-lg font-bold text-black">Reach Us</h3>
+              <h3 className="text-lg font-bold text-black">{copy.reachUs}</h3>
               <div className="mt-3 h-64 flex-1 overflow-hidden rounded-lg sm:h-80 lg:h-auto lg:min-h-[320px]">
                 <iframe
-                  title="Our location on the map"
+                  title={copy.mapTitle}
                   src="https://www.google.com/maps?q=Faisalabad,Pakistan&output=embed"
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
@@ -240,7 +275,7 @@ export default function Contact() {
                     className="mb-4 h-16 w-16 text-[#88BB00]"
                   />
                   <h3 className="text-2xl font-bold text-[#4E6B01]">
-                    Message sent successfully!
+                    {copy.sentTitle}
                   </h3>
                   <p className="mt-3 max-w-md text-sm leading-6 text-black/70">
                     {formMessage}
@@ -254,7 +289,7 @@ export default function Contact() {
                     }}
                     className="mt-6 cursor-pointer rounded-xl bg-gradient-to-r from-[#88BB00] to-[#4E6B01] px-6 py-3 text-sm font-bold text-white transition hover:opacity-90"
                   >
-                    Send another message
+                    {copy.sendAnother}
                   </button>
                 </div>
               ) : (
@@ -263,8 +298,8 @@ export default function Contact() {
                 <input
                   type="text"
                   name="firstName"
-                  placeholder="First Name"
-                  aria-label="First Name"
+                  placeholder={copy.firstName}
+                  aria-label={copy.firstName}
                   autoComplete="given-name"
                   maxLength={80}
                   required
@@ -273,8 +308,8 @@ export default function Contact() {
                 <input
                   type="text"
                   name="lastName"
-                  placeholder="Last Name"
-                  aria-label="Last Name"
+                  placeholder={copy.lastName}
+                  aria-label={copy.lastName}
                   autoComplete="family-name"
                   maxLength={80}
                   required
@@ -285,8 +320,8 @@ export default function Contact() {
               <input
                 type="email"
                 name="email"
-                placeholder="Email"
-                aria-label="Email"
+                placeholder={copy.email}
+                aria-label={copy.email}
                 autoComplete="email"
                 maxLength={254}
                 required
@@ -297,8 +332,8 @@ export default function Contact() {
                 <input
                   type="tel"
                   name="phone"
-                  placeholder="Phone Number"
-                  aria-label="Phone Number"
+                  placeholder={copy.phone}
+                  aria-label={copy.phone}
                   autoComplete="tel"
                   maxLength={40}
                   required
@@ -307,8 +342,8 @@ export default function Contact() {
                 <input
                   type="text"
                   name="subject"
-                  placeholder="Subject"
-                  aria-label="Subject"
+                  placeholder={copy.subject}
+                  aria-label={copy.subject}
                   maxLength={120}
                   required
                   className={inputClass}
@@ -318,8 +353,8 @@ export default function Contact() {
               <textarea
                 name="message"
                 rows={4}
-                placeholder="Message"
-                aria-label="Message"
+                placeholder={copy.message}
+                aria-label={copy.message}
                 maxLength={5000}
                 required
                 className={`${inputClass} resize-none`}
@@ -328,7 +363,7 @@ export default function Contact() {
               <div className="rounded-xl border border-[#DDEEC3] bg-[#F8FAF5] p-4">
                 <div className="mb-3 flex items-center justify-between gap-3">
                   <h3 className="font-semibold text-[#4E6B01]">
-                    Security check
+                    {copy.securityCheck}
                   </h3>
                   <button
                     type="button"
@@ -340,19 +375,19 @@ export default function Contact() {
                       aria-hidden="true"
                       className={isLoadingCaptcha ? "animate-spin" : ""}
                     />
-                    New code
+                    {copy.newCode}
                   </button>
                 </div>
 
                 <div className="grid gap-3 sm:grid-cols-2 sm:items-end">
                   <div
-                    aria-label="CAPTCHA code"
+                    aria-label={copy.captchaLabel}
                     className="relative flex h-[68px] items-center justify-center overflow-hidden rounded-lg border border-[#DDEEC3] bg-white"
                   >
                     {captchaImage ? (
                       <Image
                         src={captchaImage}
-                        alt="Visual security check"
+                        alt={copy.captchaAlt}
                         width={320}
                         height={68}
                         unoptimized
@@ -360,20 +395,22 @@ export default function Contact() {
                       />
                     ) : (
                       <span className="font-mono text-sm text-[#4E6B01]">
-                        {isLoadingCaptcha ? "Loading..." : "Unavailable"}
+                        {isLoadingCaptcha
+                          ? copy.captchaLoading
+                          : copy.captchaUnavailable}
                       </span>
                     )}
                   </div>
 
                   <label className="block text-sm text-[#4E6B01]">
-                    Enter the characters shown
+                    {copy.captchaPrompt}
                     <input
                       type="text"
                       name="captchaAnswer"
                       value={captchaAnswer}
                       onChange={(event) => setCaptchaAnswer(event.target.value)}
-                      placeholder="Enter the characters shown"
-                      aria-label="Enter the CAPTCHA characters"
+                      placeholder={copy.captchaPlaceholder}
+                      aria-label={copy.captchaPrompt}
                       autoComplete="off"
                       maxLength={5}
                       pattern="[A-Za-z0-9]{5}"
@@ -412,7 +449,7 @@ export default function Contact() {
                 }
                 className="cursor-pointer rounded-xl bg-gradient-to-r from-[#88BB00] to-[#4E6B01] px-6 py-4 text-sm font-bold uppercase text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
               >
-                {isSubmitting ? "Sending..." : "Send Message"}
+                {isSubmitting ? copy.submitting : copy.submit}
               </button>
                 </>
               )}

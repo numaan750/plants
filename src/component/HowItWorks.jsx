@@ -1,28 +1,10 @@
 import Image from "next/image";
-import { plantIdentifierSteps } from "@/lib/homeContent";
+import { getHomeContent } from "@/lib/homeTranslations";
 
-const plants = [
-  {
-    name: "Monstera Deliciosa",
-    image: "/home-images/Monstera-Deliciosa.png",
-    type: "Indoor Plant",
-    temp: "18–30°C",
-  },
-  {
-    name: "Columnar Cactus",
-    image: "/home-images/Columnar-Cactus.png",
-    type: "Desert Plant",
-    temp: "18–32°C",
-  },
-  {
-    name: "Aloe Vera",
-    image: "/home-images/Aloe-Vera.png",
-    type: "Succulent",
-    temp: "15–30°C",
-  },
-];
+export default function HowItWorks({ locale = "us" }) {
+  const content = getHomeContent(locale);
+  const copy = content.how;
 
-export default function HowItWorks() {
   return (
     <div className="relative overflow-hidden bg-[#5F6650]">
       <Image
@@ -42,11 +24,10 @@ export default function HowItWorks() {
         <div className="mycontainer">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-[28px] font-bold text-[#0D0D0D] sm:text-[32px]">
-              How the Plant Identifier Works
+              {copy.title}
             </h2>
             <p className="mt-2 text-base text-[#0D0D0D] sm:text-[20px]">
-              Identify an unknown plant from a photo in three simple steps,
-              then use the results to learn more about its needs.
+              {copy.description}
             </p>
           </div>
 
@@ -54,7 +35,7 @@ export default function HowItWorks() {
             <div className="mx-auto w-full max-w-[260px] sm:col-span-2 sm:max-w-[300px] lg:col-span-1 lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:max-w-none">
               <Image
                 src="/home-images/How-It-Works.png"
-                alt="Plant in a pot"
+                alt={copy.stepsImageAlt}
                 width={400}
                 height={600}
                 sizes="(max-width: 768px) 260px, 320px"
@@ -62,7 +43,7 @@ export default function HowItWorks() {
               />
             </div>
 
-            {plantIdentifierSteps.map((step) => (
+            {content.steps.map((step) => (
               <div
                 key={step.number}
                 className={`max-w-[260px] ${step.position}`}
@@ -90,15 +71,15 @@ export default function HowItWorks() {
         <div className="mycontainer relative">
           <div className="mx-auto max-w-[720px] text-center">
             <h2 className="text-[28px] font-bold text-white sm:text-[32px]">
-              Explore the Wonderful World of Plants
+              {copy.exploreTitle}
             </h2>
             <p className="mt-2 text-base text-white sm:text-[20px]">
-              Discover diverse plant species, explore their unique characteristics, and learn how to help them thrive.
+              {copy.exploreDescription}
             </p>
           </div>
 
           <div className="mx-auto mt-10 grid max-w-full gap-6 sm:grid-cols-3 sm:gap-4 lg:gap-5">
-            {plants.map((plant) => (
+            {copy.plants.map((plant) => (
               <div
                 key={plant.name}
                 className="mx-auto w-full max-w-[260px] rounded-t-[50%_40%] rounded-b-[30px] bg-white px-4 pb-8 pt-10 sm:max-w-none"
@@ -106,7 +87,7 @@ export default function HowItWorks() {
                 <div className="relative mx-auto h-48 w-full border-b border-[#D9D9D9] pb-2 md:h-56 xl:h-64">
                   <Image
                     src={plant.image}
-                    alt={plant.name}
+                    alt={plant.imageAlt}
                     fill
                     sizes="(max-width: 640px) 260px, 200px"
                     className="object-contain"

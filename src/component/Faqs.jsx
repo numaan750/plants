@@ -3,10 +3,12 @@
 import { useState } from "react";
 import Image from "next/image";
 import { FaChevronDown, FaChevronUp } from "react-icons/fa";
-import { plantIdentifierFaqs } from "@/lib/homeContent";
+import { getHomeContent } from "@/lib/homeTranslations";
 
-export default function Faqs() {
+export default function Faqs({ locale = "us" }) {
   const [openIndex, setOpenIndex] = useState(0);
+  const content = getHomeContent(locale);
+  const copy = content.faq;
 
   function toggleFaq(index) {
     setOpenIndex(openIndex === index ? null : index);
@@ -17,11 +19,10 @@ export default function Faqs() {
       <div className="mycontainer">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-[28px] font-bold text-[#0D0D0D] sm:text-[32px]">
-            Plant Identifier FAQ
+            {copy.title}
           </h2>
           <p className="mt-2 text-base text-[#0D0D0D] sm:text-[20px]">
-            Find clear answers about AI plant identification, photo quality,
-            plant health insights, and care guidance.
+            {copy.description}
           </p>
         </div>
 
@@ -29,7 +30,7 @@ export default function Faqs() {
           <div className="relative mx-auto w-full max-w-[420px] lg:max-w-none">
             <Image
               src="/home-images/faq.png"
-              alt="Peace Lily plant in a pot"
+              alt={copy.imageAlt}
               width={520}
               height={560}
               sizes="(max-width: 1024px) 420px, 50vw"
@@ -37,7 +38,7 @@ export default function Faqs() {
             />
           </div>
           <div className="flex flex-col gap-3">
-            {plantIdentifierFaqs.map((faq, index) => {
+            {content.faqs.map((faq, index) => {
               const isOpen = openIndex === index;
 
               return (
