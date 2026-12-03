@@ -286,6 +286,31 @@ function getReadTime(value, html, excerpt) {
   return `${Math.max(1, Math.ceil(wordCount / 220))} min read`;
 }
 
+function getFaqs(value) {
+  if (!Array.isArray(value)) {
+    return [];
+  }
+
+  return value
+    .map((faq) => {
+      if (!faq || typeof faq !== "object") {
+        return null;
+      }
+
+      const question = sanitizeHtml(firstString(faq.question), {
+        allowedTags: [],
+        allowedAttributes: {},
+      });
+      const answer = sanitizeHtml(firstString(faq.answer), {
+        allowedTags: [],
+        allowedAttributes: {},
+      });
+
+      return question && answer ? { question, answer } : null;
+    })
+    .filter(Boolean);
+}
+
 function normalizePost(record, websiteOrigin) {
   if (!record || typeof record !== "object") {
     return null;
@@ -396,6 +421,7 @@ function normalizePost(record, websiteOrigin) {
       800,
     ),
     sections: headings.length ? headings : declaredSections,
+    faqs: getFaqs(record.faq),
     bodyHtml,
   };
 }

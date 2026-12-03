@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { FaApple, FaArrowRight } from "react-icons/fa";
+import { FaApple, FaArrowRight, FaChevronDown } from "react-icons/fa";
 import BlogCard from "./BlogCard";
 
 function addScrollableTableWrappers(html) {
@@ -17,7 +17,14 @@ export default function BlogPost({ post, relatedPosts }) {
   const [activeHeading, setActiveHeading] = useState(
     post.sections[0]?.id ?? "",
   );
+  const [openFaqIndex, setOpenFaqIndex] = useState(null);
   const bodyHtml = addScrollableTableWrappers(post.bodyHtml);
+
+  function toggleFaq(index) {
+    setOpenFaqIndex((currentIndex) =>
+      currentIndex === index ? null : index,
+    );
+  }
 
   useEffect(() => {
     const headings = post.sections
@@ -143,6 +150,57 @@ export default function BlogPost({ post, relatedPosts }) {
               <p className="mt-8 rounded-xl border border-[#DDEEC3] bg-white p-5 text-black/70">
                 The full article is not available right now.
               </p>
+            )}
+
+            {post.faqs.length > 0 && (
+              <section
+                aria-label="Frequently asked questions"
+                className="mt-12 border-t border-[#DDEEC3] pt-8"
+              >
+                <h2 className="text-2xl font-bold text-black md:text-3xl">
+                  Frequently asked questions
+                </h2>
+                <div className="mt-5 space-y-3">
+                  {post.faqs.map((faq, index) => (
+                    <div
+                      key={`${faq.question}-${index}`}
+                      className="rounded-xl border border-[#DDEEC3] bg-[#F8FAF5]"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => toggleFaq(index)}
+                        aria-expanded={openFaqIndex === index}
+                        aria-controls={`blog-faq-answer-${post.slug}-${index}`}
+                        className="flex w-full items-start justify-between gap-4 p-4 text-left font-semibold text-black sm:p-5"
+                      >
+                        <span className="min-w-0 flex-1 break-words">
+                          {faq.question}
+                        </span>
+                        <FaChevronDown
+                          aria-hidden="true"
+                          className={`mt-1 shrink-0 transition-transform duration-300 ${
+                            openFaqIndex === index ? "rotate-180" : ""
+                          }`}
+                        />
+                      </button>
+                      <div
+                        id={`blog-faq-answer-${post.slug}-${index}`}
+                        className={`grid transition-[grid-template-rows] duration-300 ease-in-out ${
+                          openFaqIndex === index
+                            ? "grid-rows-[1fr]"
+                            : "grid-rows-[0fr]"
+                        }`}
+                      >
+                        <div className="overflow-hidden">
+                          <p className="break-words px-4 pb-4 text-sm leading-relaxed text-black/70 sm:px-5 sm:text-base">
+                            {faq.answer}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </section>
             )}
           </article>
 
