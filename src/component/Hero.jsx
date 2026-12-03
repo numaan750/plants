@@ -21,12 +21,13 @@ export default function Hero() {
           </p>
 
           <h1 className="text-4xl font-bold leading-tight text-white min-[460px]:text-3xl md:text-5xl md:max-lg:text-4xl xl:text-6xl 2xl:text-[65px]">
-            Grow Healthier Plants with AI
+            Plant Identifier: Identify Plants with AI
           </h1>
 
           <p className="mt-3 max-w-full text-base leading-relaxed text-white/85 md:text-[24px]">
-            Take a photo, identify the plant, and get instant care tips, health
-            insights, and growing guidance.
+            Leafio&apos;s Plant Identifier helps you identify plants from a
+            photo and discover useful care tips, health insights, and growing
+            guidance in seconds.
           </p>
 
           <a
@@ -35,7 +36,7 @@ export default function Hero() {
             rel="noopener noreferrer"
             className="mt-6 inline-flex w-fit items-center gap-5 rounded-full bg-white py-1.5 pl-5 pr-1.5  text-base font-semibold text-[#4E6B01] transition hover:bg-white/90 sm:mt-4"
           >
-            Get Started
+            Identify My Plant
             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-b from-[#88BB00] to-[#4E6B01] text-white sm:h-10 sm:w-10">
               <FaArrowRight aria-hidden="true" />
             </span>

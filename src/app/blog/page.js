@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
 import BlogListingCards from "@/component/BlogListingCards";
-import { getBlogPosts } from "@/lib/blogs";
+import { getBlogPostSummary, getBlogPosts } from "@/lib/blogs";
 
 export const metadata = {
   title: "Leafio Blog | Plant Care Guides",
@@ -94,7 +94,7 @@ async function BlogListing() {
               Articles are temporarily unavailable. Please check back soon.
             </p>
           ) : blogPosts.length ? (
-            <BlogListingCards posts={blogPosts} />
+            <BlogListingCards posts={blogPosts.map(getBlogPostSummary)} />
           ) : (
             <p className="rounded-2xl border border-[#DDEEC3] bg-white p-6 text-center text-black/70">
               Plant care articles are coming soon. Please check back later.

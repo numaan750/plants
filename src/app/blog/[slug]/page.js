@@ -2,7 +2,11 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import BlogPost from "@/component/BlogPost";
-import { getBlogPost, getBlogPosts } from "@/lib/blogs";
+import {
+  getBlogPost,
+  getBlogPostSummary,
+  getBlogPosts,
+} from "@/lib/blogs";
 
 export const instant = false;
 
@@ -149,7 +153,14 @@ async function BlogPostContent({ params }) {
     notFound();
   }
 
-  return <BlogPost key={post.slug} post={post} posts={posts} />;
+  const relatedPosts = posts
+    .filter((item) => item.slug !== post.slug)
+    .slice(0, 3)
+    .map(getBlogPostSummary);
+
+  return (
+    <BlogPost key={post.slug} post={post} relatedPosts={relatedPosts} />
+  );
 }
 
 export default function BlogPostPage({ params }) {

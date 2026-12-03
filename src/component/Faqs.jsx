@@ -2,35 +2,8 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { FaChevronDown, FaChevronUp, FaCheckCircle } from "react-icons/fa";
-
-const faqs = [
-  {
-    question: "What is 'Leafio' AI Plant Generator?",
-    answer:
-      "Leafio is an intelligent app that helps you identify, diagnose, and care for plants effortlessly. AI app that helps you identify plants, detect problems, and get professional care tips. It's your digital plant expert in your pocket.",
-  },
-  {
-    question: "Can it detect plant diseases?",
-    answer:
-      "Yes. Take a clear photo of the affected leaf or plant and Leafio will detect early signs of disease and suggest what to do next.",
-  },
-  {
-    question: "Can I get tips for plant care?",
-    answer:
-      "Yes. After identifying your plant, you get personalized tips for watering, sunlight, temperature and growth.",
-  },
-  {
-    question: "Can 'Leafio' identify all types of plants?",
-    answer:
-      "Leafio can identify thousands of popular plants, flowers and trees, and its database keeps growing.",
-  },
-  {
-    question: "Is 'Leafio' suitable for students or educators?",
-    answer:
-      "Absolutely. Students, teachers and plant lovers can use it to learn about plant species and their characteristics.",
-  },
-];
+import { FaChevronDown, FaChevronUp } from "react-icons/fa";
+import { plantIdentifierFaqs } from "@/lib/homeContent";
 
 export default function Faqs() {
   const [openIndex, setOpenIndex] = useState(0);
@@ -44,10 +17,11 @@ export default function Faqs() {
       <div className="mycontainer">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-[28px] font-bold text-[#0D0D0D] sm:text-[32px]">
-            Frequent Asked Question
+            Plant Identifier FAQ
           </h2>
           <p className="mt-2 text-base text-[#0D0D0D] sm:text-[20px]">
-            Find answers of common question about leafio
+            Find clear answers about AI plant identification, photo quality,
+            plant health insights, and care guidance.
           </p>
         </div>
 
@@ -63,7 +37,7 @@ export default function Faqs() {
             />
           </div>
           <div className="flex flex-col gap-3">
-            {faqs.map((faq, index) => {
+            {plantIdentifierFaqs.map((faq, index) => {
               const isOpen = openIndex === index;
 
               return (

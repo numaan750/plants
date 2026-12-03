@@ -43,6 +43,13 @@ RANKONPILOT_WEBHOOK_BEARER_TOKEN=your-webhook-bearer-token
 RANKONPILOT_WEBHOOK_URL=https://your-live-leafio-domain.com/api/rankonpilot
 ```
 
+Set the public production origin so canonical, Open Graph, and Twitter image
+URLs resolve to the live Leafio site:
+
+```bash
+NEXT_PUBLIC_SITE_URL=https://your-live-leafio-domain.com
+```
+
 In RankOnPilot, configure the webhook destination to the same `/api/rankonpilot` URL. Use the live Leafio domain, not a URL belonging to another website. Keep all keys and tokens on the server; never expose them in client-side code or commit `.env.local`.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.

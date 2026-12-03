@@ -3,12 +3,12 @@ import { FaArrowRight } from "react-icons/fa";
 
 const features = [
   {
-    title: "Identify Plants",
+    title: "Identify Plants from a Photo",
     image: "/home-images/identify-Plants.png",
     href: "https://apps.apple.com/pk/app/plant-identifier-leafio/id6754072311",
   },
   {
-    title: "Identify Disease",
+    title: "Check Plant Health",
     image: "/home-images/identify-Disease.png",
     href: "https://apps.apple.com/pk/app/plant-identifier-leafio/id6754072311",
   },
@@ -40,11 +40,12 @@ export default function Features() {
       <div className="mycontainer relative">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-[28px] font-bold text-[#0D0D0D] sm:text-[32px]">
-            Powerful Features
+            Plant Identifier Features and Benefits
           </h2>
           <p className="mt-2 text-base text-[#0D0D0D] sm:text-[20px]">
-            Explore powerful AI-driven features that help you identify plants,
-            diagnose diseases, and provide the right care.
+            Use one plant identification app to recognize plants, explore
+            possible disease signs, and find useful care information for a
+            healthier indoor or outdoor garden.
           </p>
         </div>
 
@@ -70,7 +71,9 @@ export default function Features() {
                 rel="noopener noreferrer"
                 className="flex items-center justify-between rounded-full bg-[#EEF3E2] py-3 pl-6 pr-2 text-lg font-bold text-black transition hover:bg-[#E3EBCF]"
               >
-                {item.title}
+                <span className="sm:whitespace-nowrap text-xs md:text-sm lg:text-lg">
+                  {item.title}
+                </span>
                 <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-r from-[#88BB00] to-[#4E6B01] text-white">
                   <FaArrowRight aria-hidden="true" className="-rotate-45" />
                 </span>

@@ -13,13 +13,10 @@ function addScrollableTableWrappers(html) {
   );
 }
 
-export default function BlogPost({ post, posts }) {
+export default function BlogPost({ post, relatedPosts }) {
   const [activeHeading, setActiveHeading] = useState(
     post.sections[0]?.id ?? "",
   );
-  const relatedPosts = posts
-    .filter((item) => item.slug !== post.slug)
-    .slice(0, 3);
   const bodyHtml = addScrollableTableWrappers(post.bodyHtml);
 
   useEffect(() => {
@@ -104,7 +101,6 @@ export default function BlogPost({ post, posts }) {
                     width={post.imageWidth}
                     height={post.imageHeight}
                     priority
-                    unoptimized
                     sizes="(max-width: 1024px) 90vw, 65vw"
                     className="block h-auto w-full rounded-xl"
                   />

@@ -1,11 +1,18 @@
 @import "tailwindcss";
 
+html {
+  scroll-padding-top: 7rem;
+}
+
 body {
   background-color: white;
+  color: #0d0d0d;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  overflow-x: clip;
 }
 
 .mycontainer {
-  width: 90%;
+  width: min(90%, 90rem);
   max-width: 1440px;
   margin: auto;
   box-sizing: border-box;

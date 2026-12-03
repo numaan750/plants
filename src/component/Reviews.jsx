@@ -1,18 +1,6 @@
 import Image from "next/image";
 import { FaStar } from "react-icons/fa";
-
-const reviews = [
-  {
-    name: "Olivia Bennett",
-    image: "/home-images/Olivia-Bennett.png",
-    text: "Leafio makes identifying plants incredibly easy. I love how quickly it provides detailed plant information and personalized care tips.",
-  },
-  {
-    name: "James Anderson",
-    image: "/home-images/James-Anderson.png",
-    text: "The plant disease detection and watering guidance are incredibly helpful. The app is simple, beautifully designed. Highly recommended!",
-  },
-];
+import { plantIdentifierReviews } from "@/lib/homeContent";
 
 export default function Reviews() {
   return (
@@ -28,7 +16,7 @@ export default function Reviews() {
         </div>
 
         <div className="mx-auto mt-20 grid max-w-full gap-x-6 gap-y-24 md:mt-20 md:gap-y-20 lg:grid-cols-2">
-          {reviews.map((review) => (
+          {plantIdentifierReviews.map((review) => (
             <div
               key={review.name}
               className="relative flex flex-col items-center rounded-2xl bg-[#F1F7E8] px-5 pb-6 pt-48 text-center sm:min-h-[220px] sm:flex-row sm:items-center sm:py-6 sm:pl-[190px] sm:pr-6 sm:text-left"
@@ -49,7 +37,7 @@ export default function Reviews() {
                 </h3>
 
                 <div className="mt-2 flex justify-center gap-1 text-[#FFC107] sm:justify-start">
-                  {[...Array(5)].map((_, index) => (
+                  {Array.from({ length: review.rating }, (_, index) => (
                     <FaStar
                       key={index}
                       aria-hidden="true"

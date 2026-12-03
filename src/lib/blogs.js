@@ -163,7 +163,8 @@ function getImageUrl(value) {
   try {
     const url = new URL(source);
     if (
-      !["http:", "https:"].includes(url.protocol) ||
+      url.protocol !== "https:" ||
+      url.hostname !== "res.cloudinary.com" ||
       url.username ||
       url.password
     ) {
@@ -440,12 +441,6 @@ export async function getBlogPosts() {
       );
     }
 
-    console.log(`RankOnPilot page ${page}:`, {
-      received: records.length,
-      pagination: payload?.pagination,
-      meta: payload?.meta,
-    });
-
     if (records.length === 0) {
       break;
     }
@@ -475,9 +470,6 @@ export async function getBlogPosts() {
 
     // Prevent endless requests if API ignores page parameter
     if (newRecords === 0) {
-      console.warn(
-        "RankOnPilot returned duplicate articles. Pagination stopped."
-      );
       break;
     }
 
@@ -519,13 +511,26 @@ export async function getBlogPosts() {
         (Date.parse(a.dateTime) || 0)
     );
 
-  console.log("Total received articles:", allRecords.length);
-
-  console.log("Total normalized articles:", posts.length);
-
   return posts;
 }
 
 export function getBlogPost(posts, slug) {
   return posts.find((post) => post.slug === slug);
+}
+
+export function getBlogPostSummary(post) {
+  return {
+    id: post.id,
+    slug: post.slug,
+    title: post.title,
+    excerpt: post.excerpt,
+    date: post.date,
+    dateTime: post.dateTime,
+    readTime: post.readTime,
+    category: post.category,
+    image: post.image,
+    imageAlt: post.imageAlt,
+    imageWidth: post.imageWidth,
+    imageHeight: post.imageHeight,
+  };
 }

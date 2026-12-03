@@ -1,27 +1,5 @@
 import Image from "next/image";
-
-const steps = [
-  {
-    number: 1,
-    title: "Snap a Photo",
-    text: "Upload a clear photo of any plant, leaf, or flower for accurate identification.",
-    position:
-      "lg:col-start-1 lg:row-start-1 lg:self-start lg:justify-self-end lg:relative lg:top-20",
-  },
-  {
-    number: 2,
-    title: "Identify Your Plant",
-    text: "AI analyzes your plant to identify its species and its unique characteristics.",
-    position: "lg:col-start-3 lg:row-start-2 lg:self-center",
-  },
-  {
-    number: 3,
-    title: "Explore Plant Details",
-    text: "Discover plant's name, health insights, and personalized care tips.",
-    position:
-      "sm:col-span-2 sm:justify-self-center lg:col-span-1 lg:col-start-1 lg:row-start-3 lg:self-end lg:justify-self-end",
-  },
-];
+import { plantIdentifierSteps } from "@/lib/homeContent";
 
 const plants = [
   {
@@ -64,10 +42,11 @@ export default function HowItWorks() {
         <div className="mycontainer">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-[28px] font-bold text-[#0D0D0D] sm:text-[32px]">
-              How It Works
+              How the Plant Identifier Works
             </h2>
             <p className="mt-2 text-base text-[#0D0D0D] sm:text-[20px]">
-              Explore powerful AI-driven features that help you identify plants, diagnose diseases, and provide the right care.
+              Identify an unknown plant from a photo in three simple steps,
+              then use the results to learn more about its needs.
             </p>
           </div>
 
@@ -83,7 +62,7 @@ export default function HowItWorks() {
               />
             </div>
 
-            {steps.map((step) => (
+            {plantIdentifierSteps.map((step) => (
               <div
                 key={step.number}
                 className={`max-w-[260px] ${step.position}`}

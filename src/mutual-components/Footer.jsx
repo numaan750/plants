@@ -33,12 +33,12 @@ export default function Footer() {
         <div className="mycontainer">
           <div className="mx-auto w-[94%] max-w-5xl rounded-[28px] bg-[#E3EFCB] px-5 py-5 text-center sm:px-8 sm:py-7">
             <h2 className="text-[20px] font-bold text-black sm:text-[32px]">
-              Start Growing Stronger, Healthier Plants
+              Identify Your Plant and Help It Thrive
             </h2>
             <p className="mx-auto mt-2 max-w-2xl text-[16px] text-black sm:mt-3 sm:text-[18px]">
-              Download “Leafio” AI Plant Generator and instantly identify,
-              diagnose, and care for your plants with AI. Keep your garden
-              thriving and your indoor plants happy.
+              Download Leafio&apos;s AI Plant Identifier to recognize an unknown
+              plant from a photo, explore health insights, and get practical
+              care guidance wherever you grow.
             </p>
 
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5 sm:mt-5">
@@ -49,7 +49,7 @@ export default function Footer() {
                 className={storeButtonClass}  
               >
                 <FaApple aria-hidden="true" className="text-lg sm:text-xl" />
-                <span>Download App</span>
+                <span>Download Leafio</span>
               </a>
             </div>
           </div>

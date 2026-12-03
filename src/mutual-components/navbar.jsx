@@ -100,6 +100,7 @@ export default function Navbar() {
             onClick={() => setOpen(!open)}
             aria-label={open ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={open}
+            aria-controls="mobile-navigation"
             className={`text-2xl ${navItemColorClass} xl:hidden`}
           >
             {open ? <FaTimes /> : <FaBars />}
@@ -149,15 +150,17 @@ export default function Navbar() {
             href="https://apps.apple.com/pk/app/plant-identifier-leafio/id6754072311"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#88BB00] to-[#4E6B01] px-5 py-2 text-sm font-semibold text-white sm:text-base"
+            aria-label="Download Leafio from the App Store"
+            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#88BB00] to-[#4E6B01] px-3 py-2 text-sm font-semibold text-white min-[400px]:px-5 sm:text-base"
           >
             <FaApple aria-hidden="true" className="text-lg sm:text-xl" />
-            Download App
+            <span>Download App</span>
           </a>
         </div>
 
         {open && (
           <ul
+            id="mobile-navigation"
             className={`absolute left-0 top-full mt-2 flex w-full flex-col gap-4 rounded-2xl p-5 font-semibold xl:hidden ${mobileMenuColorClass}`}
           >
             {navLinks.map((link) => (
