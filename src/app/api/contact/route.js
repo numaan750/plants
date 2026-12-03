@@ -10,8 +10,7 @@ import sharp from "sharp";
 
 const captchaCookieName = "leafio_contact_captcha";
 const captchaLifetimeSeconds = 5 * 60;
-const allowedCaptchaCharacters =
-  "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+const allowedCaptchaCharacters = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
 function getMailCredentials() {
   const email = process.env.SMTP_EMAIL?.trim();
@@ -62,14 +61,13 @@ function decryptCaptcha(token, key) {
 async function renderCaptchaImage(captcha) {
   const characters = Array.from(captcha)
     .map((character, index) => {
-      const x = 56 + index * 44;
-      const rotation = index % 2 === 0 ? -8 : 7;
-      const color = index % 2 === 0 ? "#4E6B01" : "#88BB00";
-      return `<text x="${x}" y="45" transform="rotate(${rotation} ${x} 36)" fill="${color}" font-family="monospace" font-size="34" font-weight="700">${character}</text>`;
+      const x = 42 + index * 59;
+      const rotation = index % 2 === 0 ? -5 : 5;
+      return `<text x="${x}" y="48" transform="rotate(${rotation} ${x} 37)" text-anchor="middle" fill="#355500" stroke="#ffffff" stroke-width="1" paint-order="stroke" font-family="sans-serif" font-size="38" font-weight="700">${character}</text>`;
     })
     .join("");
 
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="68" viewBox="0 0 320 68"><rect width="320" height="68" rx="8" fill="#ffffff"/><path d="M8 48L90 22L190 52L310 18M12 18L125 54L270 30M44 62L180 10L300 58" fill="none" stroke="#88BB00" stroke-opacity=".4" stroke-width="2"/>${characters}</svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="68" viewBox="0 0 320 68"><rect width="320" height="68" rx="8" fill="#ffffff"/><path d="M8 12L27 8M293 60L312 56M12 56L26 60M294 9L310 13" fill="none" stroke="#88BB00" stroke-opacity=".3" stroke-width="1.5"/>${characters}</svg>`;
   const png = await sharp(Buffer.from(svg)).png().toBuffer();
   return `data:image/png;base64,${png.toString("base64")}`;
 }
@@ -186,8 +184,8 @@ export async function POST(request) {
     return invalidRequest("Security check expired. Please try again.");
   }
 
-  const expectedAnswer = Buffer.from(captcha.answer || "");
-  const submittedAnswer = Buffer.from(captchaAnswer);
+  const expectedAnswer = Buffer.from((captcha.answer || "").toUpperCase());
+  const submittedAnswer = Buffer.from(captchaAnswer.toUpperCase());
   if (
     captcha.expiresAt < Date.now() ||
     expectedAnswer.length !== submittedAnswer.length ||
