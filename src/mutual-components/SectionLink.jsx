@@ -8,7 +8,7 @@ import { PENDING_SECTION_KEY, scrollToSection } from "./sectionNavigation";
 export default function SectionLink({ sectionId, onClick, ...props }) {
   const pathname = useHydratedPathname();
   const router = useRouter();
-  const homePath = /^\/(us|uk|de|fr|ru|cn|br|jp|mx|vn|it|sa)$/.test(pathname)
+  const homePath = /^\/(uk|de|fr|ru|cn|br|jp|mx|vn|it|sa)$/.test(pathname)
     ? pathname
     : "/";
 

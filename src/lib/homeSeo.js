@@ -1,10 +1,14 @@
-import { getHomeContent, getHomePath } from "./homeTranslations";
+import {
+  getHomeContent,
+  getHomePath,
+  normalizeHomeLocale,
+} from "./homeTranslations";
 import { getSiteUrl } from "./siteUrl";
 
 const appStoreUrl =
   "https://apps.apple.com/pk/app/plant-identifier-leafio/id6754072311";
 const localizedHomePaths = {
-  "en-US": "/us",
+  "en-US": "/",
   "en-GB": "/uk",
   "de-DE": "/de",
   "fr-FR": "/fr",
@@ -18,12 +22,48 @@ const localizedHomePaths = {
   "ar-SA": "/sa",
   "x-default": "/",
 };
+const localizedCountries = {
+  us: { name: "United States", code: "US" },
+  uk: { name: "United Kingdom", code: "GB" },
+  de: { name: "Germany", code: "DE" },
+  fr: { name: "France", code: "FR" },
+  ru: { name: "Russia", code: "RU" },
+  cn: { name: "China", code: "CN" },
+  br: { name: "Brazil", code: "BR" },
+  jp: { name: "Japan", code: "JP" },
+  mx: { name: "Mexico", code: "MX" },
+  vn: { name: "Vietnam", code: "VN" },
+  it: { name: "Italy", code: "IT" },
+  sa: { name: "Saudi Arabia", code: "SA" },
+};
+
+function getCountryAudience(locale) {
+  const country = localizedCountries[normalizeHomeLocale(locale)];
+
+  return {
+    "@type": "Audience",
+    geographicArea: {
+      "@type": "Country",
+      name: country.name,
+      identifier: {
+        "@type": "PropertyValue",
+        propertyID: "ISO 3166-1 alpha-2",
+        value: country.code,
+      },
+    },
+  };
+}
+
+function getHomeOpenGraphImagePath(locale) {
+  const homePath = getHomePath(locale);
+  return homePath === "/" ? "/opengraph-image" : `${homePath}/opengraph-image`;
+}
 
 export function getHomeMetadata(locale) {
   const content = getHomeContent(locale);
   const homePath = getHomePath(locale);
   const image = {
-    url: `${homePath}/opengraph-image`,
+    url: getHomeOpenGraphImagePath(locale),
     width: 1200,
     height: 630,
     alt: content.seo.imageAlt,
@@ -62,21 +102,40 @@ export function getHomeMetadata(locale) {
 }
 
 export function getHomeStructuredData(locale) {
+  const normalizedLocale = normalizeHomeLocale(locale);
   const content = getHomeContent(locale);
-  const homeUrl = new URL(getHomePath(locale), getSiteUrl()).toString();
-  const socialImageUrl = new URL(
-    `${getHomePath(locale)}/opengraph-image`,
+  const homeUrl = new URL(
+    getHomePath(normalizedLocale),
     getSiteUrl(),
   ).toString();
+  const socialImageUrl = new URL(
+    getHomeOpenGraphImagePath(normalizedLocale),
+    getSiteUrl(),
+  ).toString();
+  const countryAudience = getCountryAudience(normalizedLocale);
 
   return {
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "WebPage",
+        "@id": `${homeUrl}#webpage`,
+        url: homeUrl,
+        name: content.seo.title,
+        description: content.seo.description,
+        inLanguage: content.htmlLang,
+        audience: countryAudience,
+        about: {
+          "@id": `${homeUrl}#software-application`,
+        },
+      },
+      {
         "@type": "SoftwareApplication",
         "@id": `${homeUrl}#software-application`,
         name: content.seo.appName,
         description: content.seo.appDescription,
+        inLanguage: content.htmlLang,
+        audience: countryAudience,
         applicationCategory: "EducationalApplication",
         operatingSystem: "iOS 15.0 or later",
         url: homeUrl,
@@ -93,6 +152,7 @@ export function getHomeStructuredData(locale) {
             "@type": "Person",
             name: review.name,
           },
+          inLanguage: content.htmlLang,
           reviewBody: review.text,
           reviewRating: {
             "@type": "Rating",
@@ -105,6 +165,10 @@ export function getHomeStructuredData(locale) {
       {
         "@type": "FAQPage",
         "@id": `${homeUrl}#faq`,
+        inLanguage: content.htmlLang,
+        isPartOf: {
+          "@id": `${homeUrl}#webpage`,
+        },
         mainEntity: content.faqs.map((faq) => ({
           "@type": "Question",
           name: faq.question,
@@ -117,6 +181,10 @@ export function getHomeStructuredData(locale) {
       {
         "@type": "HowTo",
         "@id": `${homeUrl}#how-it-works`,
+        inLanguage: content.htmlLang,
+        isPartOf: {
+          "@id": `${homeUrl}#webpage`,
+        },
         name: content.seo.howToTitle,
         description: content.how.description,
         step: content.steps.map((step) => ({

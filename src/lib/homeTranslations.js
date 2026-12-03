@@ -2739,7 +2739,8 @@ export function getHomeLocaleFromPath(pathname) {
 }
 
 export function getHomePath(locale) {
-  return `/${normalizeHomeLocale(locale)}`;
+  const normalizedLocale = normalizeHomeLocale(locale);
+  return normalizedLocale === "us" ? "/" : `/${normalizedLocale}`;
 }
 
 export function getHomeContent(locale = "us") {
