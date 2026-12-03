@@ -36,7 +36,7 @@ export default function Footer() {
 
   return (
     <footer className="relative">
-      <div className="relative z-10 pt-20">
+      <div className="relative z-20 pt-20">
         <div className="mycontainer">
           <div className="mx-auto w-[94%] max-w-5xl rounded-[28px] bg-[#E3EFCB] px-5 py-5 text-center sm:px-8 sm:py-7">
             <h2 className="text-[20px] font-bold text-black sm:text-[32px]">
