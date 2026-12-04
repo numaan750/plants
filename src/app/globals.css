@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-sans: var(--font-poppins);
+}
+
 html {
   scroll-padding-top: 7rem;
 }
@@ -17,7 +21,7 @@ html[dir="rtl"] #faq [class~="border-l-4"] {
 body {
   background-color: white;
   color: #0d0d0d;
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  font-family: var(--font-poppins), Arial, Helvetica, sans-serif;
   overflow-x: clip;
 }
 

@@ -8,7 +8,7 @@ export default function AboutApp({ locale = "us" }) {
   return (
     <section id="app" className="bg-white py-12 md:py-16">
       <div className="mycontainer">
-        <div className="mx-auto max-w-[720px] text-center">
+        <div className="mx-auto max-w-full text-center">
           <h2 className="text-[28px] font-bold text-[#0D0D0D] sm:text-[32px]">
             {copy.title}
           </h2>

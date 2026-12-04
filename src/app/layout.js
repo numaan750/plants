@@ -1,14 +1,16 @@
-import { Geist } from "next/font/google";
+import { Poppins } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/mutual-components/navbar";
 import Footer from "@/mutual-components/Footer";
 import { getSiteUrl } from "@/lib/siteUrl";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const poppins = Poppins({
+  variable: "--font-poppins",
   subsets: ["latin"],
+  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
   display: "swap",
 });
+
 
 export const metadata = {
   metadataBase: getSiteUrl(),
@@ -29,8 +31,8 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en-US" className={`${geistSans.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col">
+    <html lang="en-US" className={`${poppins.variable} h-full antialiased`}>
+      <body className={`${poppins.className} flex min-h-full flex-col`}>
         <Navbar />
         {children}
         <Footer />

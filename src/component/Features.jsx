@@ -34,7 +34,7 @@ export default function Features({ locale = "us" }) {
       />
 
       <div className="mycontainer relative">
-        <div className="mx-auto max-w-2xl text-center">
+        <div className="mx-auto max-w-3xl text-center">
           <h2 className="text-[28px] font-bold text-[#0D0D0D] sm:text-[32px]">
             {copy.title}
           </h2>
