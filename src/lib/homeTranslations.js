@@ -42,7 +42,7 @@ const translations = {
     },
     hero: {
       eyebrow: "AI Plant Identifier",
-      title: "Plant Identifier: Identify Plants with AI",
+      title: "AI Plant Identifier for Instant Plant Discovery",
       description:
         "Leafio's Plant Identifier helps you identify plants from a photo and discover useful care tips, health insights, and growing guidance in seconds.",
       action: "Identify My Plant",
@@ -224,7 +224,7 @@ const translations = {
     },
     hero: {
       eyebrow: "AI Plant Identifier",
-      title: "Plant Identifier: Identify Plants with AI",
+      title: "AI Plant Identifier for Instant Plant Discovery",
       description:
         "Leafio's Plant Identifier helps you identify plants from a photo and discover useful care advice, health insights and growing guidance in seconds.",
       action: "Identify My Plant",
@@ -453,7 +453,7 @@ const translations = {
     },
     hero: {
       eyebrow: "KI-Pflanzenerkennung",
-      title: "Pflanzen erkennen mit KI",
+      title: "Pflanzen sofort mit KI erkennen",
       description:
         "Mit Leafios Pflanzenerkennung bestimmst du Pflanzen anhand eines Fotos und erhältst in Sekunden hilfreiche Pflegetipps, Gesundheitshinweise und Anbauempfehlungen.",
       action: "Pflanze erkennen",
@@ -686,7 +686,7 @@ const translations = {
     },
     hero: {
       eyebrow: "Identification de plantes par IA",
-      title: "Identifiez les plantes grâce à l’IA",
+      title: "Identifiez instantanément les plantes grâce à l’IA",
       description:
         "L’identificateur de plantes Leafio vous aide à reconnaître une plante à partir d’une photo et à découvrir rapidement des conseils d’entretien, des informations sur sa santé et des recommandations de culture.",
       action: "Identifier ma plante",
@@ -917,7 +917,7 @@ const translations = {
     },
     hero: {
       eyebrow: "Определитель растений с ИИ",
-      title: "Определяйте растения с помощью ИИ",
+      title: "Мгновенное определение растений с помощью ИИ",
       description:
         "Определитель растений Leafio поможет распознать растение по фото и за несколько секунд получить полезные советы по уходу, сведения о здоровье растения и рекомендации по выращиванию.",
       action: "Определить растение",
@@ -1147,7 +1147,7 @@ const translations = {
     },
     hero: {
       eyebrow: "AI 植物识别",
-      title: "使用 AI 识别植物",
+      title: "使用 AI 即时识别植物",
       description:
         "Leafio 植物识别工具可通过照片帮助您识别植物，并在几秒钟内提供实用的养护建议、健康状况信息和种植指导。",
       action: "识别我的植物",
@@ -1372,7 +1372,7 @@ const translations = {
     },
     hero: {
       eyebrow: "Identificador de plantas com IA",
-      title: "Identifique plantas com inteligência artificial",
+      title: "Identificação instantânea de plantas com IA",
       description:
         "O identificador de plantas da Leafio ajuda você a reconhecer plantas por foto e descobrir, em segundos, dicas úteis de cuidados, informações sobre saúde e orientações de cultivo.",
       action: "Identificar minha planta",
@@ -1602,7 +1602,7 @@ const translations = {
     },
     hero: {
       eyebrow: "AI植物識別アプリ",
-      title: "AIで植物を識別",
+      title: "AI植物識別で植物をすぐに発見",
       description:
         "Leafioの植物識別アプリなら、写真から植物を判定し、育て方のヒントや健康状態の情報、栽培方法を数秒で確認できます。",
       action: "植物を識別する",
@@ -1831,7 +1831,7 @@ const translations = {
     },
     hero: {
       eyebrow: "Identificador de plantas con IA",
-      title: "Identifica plantas con inteligencia artificial",
+      title: "Identifica plantas al instante con IA",
       description:
         "El identificador de plantas de Leafio te ayuda a reconocer plantas a partir de una foto y descubrir en segundos consejos útiles de cuidado, información sobre su salud y recomendaciones de cultivo.",
       action: "Identificar mi planta",
@@ -2061,7 +2061,7 @@ const translations = {
     },
     hero: {
       eyebrow: "Ứng dụng nhận diện cây bằng AI",
-      title: "Nhận diện cây bằng trí tuệ nhân tạo",
+      title: "Nhận diện cây tức thì bằng AI",
       description:
         "Ứng dụng nhận diện cây Leafio giúp bạn nhận biết cây qua ảnh và nhanh chóng khám phá mẹo chăm sóc, thông tin về sức khỏe cây cũng như hướng dẫn trồng cây.",
       action: "Nhận diện cây của tôi",
@@ -2290,7 +2290,7 @@ const translations = {
     },
     hero: {
       eyebrow: "Identificatore di piante con IA",
-      title: "Identifica le piante con l’intelligenza artificiale",
+      title: "Identifica subito le piante con l’IA",
       description:
         "L’identificatore di piante Leafio ti aiuta a riconoscere una pianta da una foto e a scoprire in pochi secondi consigli utili per la cura, informazioni sulla salute e indicazioni per la coltivazione.",
       action: "Identifica la mia pianta",
@@ -2520,7 +2520,7 @@ const translations = {
     },
     hero: {
       eyebrow: "التعرّف على النباتات بالذكاء الاصطناعي",
-      title: "تعرّف على النباتات باستخدام الذكاء الاصطناعي",
+      title: "التعرّف الفوري على النباتات باستخدام الذكاء الاصطناعي",
       description:
         "يساعدك تطبيق Leafio للتعرّف على النباتات من خلال الصور، واكتشاف نصائح العناية ومعلومات صحة النبات وإرشادات الزراعة خلال ثوانٍ.",
       action: "تعرّف على نباتي",
