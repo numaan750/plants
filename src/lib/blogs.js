@@ -1,5 +1,6 @@
 import "server-only";
 
+import { cache } from "react";
 import sanitizeHtml from "sanitize-html";
 
 const allowedTags = [
@@ -127,7 +128,14 @@ function extractPosts(payload, depth = 0) {
     }
   }
 
-  return extractPosts(payload.data ?? payload.result, depth + 1);
+  if (typeof payload.slug === "string" || typeof payload.path === "string") {
+    return [payload];
+  }
+
+  return extractPosts(
+    payload.data ?? payload.result ?? payload.article ?? payload.blog ?? payload.post,
+    depth + 1,
+  );
 }
 
 function firstString(...values) {
@@ -149,7 +157,23 @@ function getImageUrl(value) {
   if (typeof value === "string") {
     source = value.trim();
   } else if (value && typeof value === "object") {
-    source = firstString(value.url, value.src, value.secureUrl);
+    source = firstString(
+      value.url,
+      value.src,
+      value.secureUrl,
+      value.secure_url,
+      value.imageUrl,
+      value.image_url,
+      value.publicUrl,
+      value.public_url,
+    );
+    if (!source) {
+      return getImageUrl(value.image ?? value.asset ?? value.file);
+    }
+  }
+
+  if (source.startsWith("//")) {
+    source = `https:${source}`;
   }
 
   if (!source) {
@@ -162,12 +186,7 @@ function getImageUrl(value) {
 
   try {
     const url = new URL(source);
-    if (
-      url.protocol !== "https:" ||
-      url.hostname !== "res.cloudinary.com" ||
-      url.username ||
-      url.password
-    ) {
+    if (url.protocol !== "https:" || url.username || url.password) {
       return "";
     }
     return url.toString();
@@ -386,10 +405,16 @@ function normalizePost(record, websiteOrigin) {
   const { date, dateTime } = getDate(publishedAt);
   const image = getImageUrl(
     record.image ??
+      record.imageUrl ??
+      record.image_url ??
       record.featuredImage ??
       record.featured_image ??
+      record.featuredImageUrl ??
+      record.featured_image_url ??
       record.coverImage ??
-      record.cover_image,
+      record.cover_image ??
+      record.coverImageUrl ??
+      record.cover_image_url,
   );
   const rawCategory =
     record.category ?? record.categoryName ?? record.category_name;
@@ -539,6 +564,44 @@ export async function getBlogPosts() {
 
   return posts;
 }
+
+export const getBlogPostBySlug = cache(async function getBlogPostBySlug(slug) {
+  const { endpointUrl, apiKey, websiteOrigin } = getApiConfig();
+  const requestUrl = new URL(endpointUrl);
+  requestUrl.searchParams.set("slug", slug);
+
+  const response = await fetch(requestUrl.toString(), {
+    method: "GET",
+    cache: "no-store",
+    headers: {
+      Accept: "application/json",
+      "x-api-key": apiKey,
+    },
+  });
+
+  if (!response.ok) {
+    throw new Error(
+      `RankOnPilot API returned HTTP ${response.status} for article ${slug}.`,
+    );
+  }
+
+  const payload = await response.json();
+  const records = extractPosts(payload);
+  if (!records) {
+    throw new Error(
+      "RankOnPilot API response did not contain an article.",
+    );
+  }
+
+  const record = records.find(
+    (item) =>
+      item &&
+      typeof item === "object" &&
+      firstString(item.slug, item.path).replace(/^\/+|\/+$/g, "") === slug,
+  );
+
+  return record ? normalizePost(record, websiteOrigin) : null;
+});
 
 export function getBlogPost(posts, slug) {
   return posts.find((post) => post.slug === slug);

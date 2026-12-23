@@ -107,6 +107,7 @@ export default function BlogPost({ post, relatedPosts }) {
                     alt={post.imageAlt}
                     width={post.imageWidth}
                     height={post.imageHeight}
+                    unoptimized
                     priority
                     sizes="(max-width: 1024px) 90vw, 65vw"
                     className="block h-auto w-full rounded-xl"
@@ -238,9 +239,11 @@ export default function BlogPost({ post, relatedPosts }) {
               )}
             </nav>
 
-            <section className="rounded-2xl border border-[#DDEEC3] bg-white p-5 shadow-sm">
-              <h2 className="text-base font-bold text-black">Related articles</h2>
-              {relatedPosts.length ? (
+            {relatedPosts.length > 0 && (
+              <section className="rounded-2xl border border-[#DDEEC3] bg-white p-5 shadow-sm">
+                <h2 className="text-base font-bold text-black">
+                  Related articles
+                </h2>
                 <ul className="mt-3 divide-y divide-[#E8EEDC]">
                   {relatedPosts.map((relatedPost) => (
                     <li
@@ -259,39 +262,37 @@ export default function BlogPost({ post, relatedPosts }) {
                     </li>
                   ))}
                 </ul>
-              ) : (
-                <p className="mt-3 text-sm leading-relaxed text-black/65">
-                  More plant care articles are on the way.
-                </p>
-              )}
-            </section>
+              </section>
+            )}
           </aside>
         </div>
 
-        <section className="mt-12 border-t border-[#DDEEC3] pt-8">
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <p className="text-xs font-bold tracking-[0.16em] text-[#4E6B01]">
-                KEEP GROWING
-              </p>
-              <h2 className="mt-2 text-2xl font-bold text-black">
-                More plant care articles
-              </h2>
+        {relatedPosts.length > 0 && (
+          <section className="mt-12 border-t border-[#DDEEC3] pt-8">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <p className="text-xs font-bold tracking-[0.16em] text-[#4E6B01]">
+                  KEEP GROWING
+                </p>
+                <h2 className="mt-2 text-2xl font-bold text-black">
+                  More plant care articles
+                </h2>
+              </div>
+              <Link
+                href="/blog"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-[#4E6B01] hover:text-[#88BB00]"
+              >
+                All articles
+                <FaArrowRight aria-hidden="true" />
+              </Link>
             </div>
-            <Link
-              href="/blog"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#4E6B01] hover:text-[#88BB00]"
-            >
-              All articles
-              <FaArrowRight aria-hidden="true" />
-            </Link>
-          </div>
-          <div className="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-            {relatedPosts.map((item) => (
-              <BlogCard key={item.slug} post={item} />
-            ))}
-          </div>
-        </section>
+            <div className="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+              {relatedPosts.map((item) => (
+                <BlogCard key={item.slug} post={item} />
+              ))}
+            </div>
+          </section>
+        )}
       </div>
     </main>
   );

@@ -3,9 +3,7 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import BlogPost from "@/component/BlogPost";
 import {
-  getBlogPost,
-  getBlogPostSummary,
-  getBlogPosts,
+  getBlogPostBySlug,
 } from "@/lib/blogs";
 
 export const instant = false;
@@ -15,8 +13,7 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
 
   try {
-    const posts = await getBlogPosts();
-    const post = getBlogPost(posts, slug);
+    const post = await getBlogPostBySlug(slug);
 
     if (!post) {
       return { title: "Article not found | Leafio Blog" };
@@ -139,28 +136,20 @@ function BlogUnavailable() {
 async function BlogPostContent({ params }) {
   await connection();
   const { slug } = await params;
-  let posts;
+  let post;
 
   try {
-    posts = await getBlogPosts();
+    post = await getBlogPostBySlug(slug);
   } catch (error) {
     console.error("Could not load Leafio article:", error);
     return <BlogUnavailable />;
   }
 
-  const post = getBlogPost(posts, slug);
   if (!post) {
     notFound();
   }
 
-  const relatedPosts = posts
-    .filter((item) => item.slug !== post.slug)
-    .slice(0, 3)
-    .map(getBlogPostSummary);
-
-  return (
-    <BlogPost key={post.slug} post={post} relatedPosts={relatedPosts} />
-  );
+  return <BlogPost key={post.slug} post={post} relatedPosts={[]} />;
 }
 
 export default function BlogPostPage({ params }) {
